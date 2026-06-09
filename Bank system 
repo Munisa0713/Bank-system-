@@ -1,0 +1,60 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        double balance = 1000;
+        bool running = true;
+
+        while (running)
+        {
+            Console.WriteLine("\n=== BANK SYSTEM ===");
+            Console.WriteLine("1 - Balansni ko'rish");
+            Console.WriteLine("2 - Pul qo'shish");
+            Console.WriteLine("3 - Pul yechish");
+            Console.WriteLine("0 - Chiqish");
+
+            Console.Write("Tanlov: ");
+            int choice = Convert.ToInt32(Console.ReadLine());
+
+            switch (choice)
+            {
+                case 1:
+                    Console.WriteLine("Sizning balansingiz: " + balance);
+                    break;
+
+                case 2:
+                    Console.Write("Qancha pul qo'shasiz: ");
+                    double add = Convert.ToDouble(Console.ReadLine());
+                    balance += add;
+                    Console.WriteLine("Yangi balans: " + balance);
+                    break;
+
+                case 3:
+                    Console.Write("Qancha pul yechmoqchisiz: ");
+                    double withdraw = Convert.ToDouble(Console.ReadLine());
+
+                    if (withdraw <= balance)
+                    {
+                        balance -= withdraw;
+                        Console.WriteLine("Qoldiq: " + balance);
+                    }
+                    else
+                    {
+                        Console.WriteLine("Yetarli mablag' yo'q!");
+                    }
+                    break;
+
+                case 0:
+                    Console.WriteLine("Chiqish");
+                    running = false;
+                    break;
+
+                default:
+                    Console.WriteLine("Noto'g'ri tanlov!");
+                    break;
+            }
+        }
+    }
+}
